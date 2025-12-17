@@ -1,0 +1,21 @@
+﻿@using MiniShopMVCProject.Models.Entities
+@model MiniShopMVCProject.Models.Entities.Product
+
+@{
+    ViewData["Title"] = "Добавить order";
+    List<ProductOrder> orders = ViewBag.Orders;
+}
+
+<h2 class="mb-4">Добавить product</h2>
+
+<form asp-controller="Order" asp-action="Create"  method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Order Number</label>
+        <input asp-for="Name" class="form-control" />
+        <label asp-for="Name" class="form-label">Date</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Отмена</a>
+</form>

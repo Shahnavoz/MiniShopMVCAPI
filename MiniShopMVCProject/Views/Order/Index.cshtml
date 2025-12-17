@@ -1,0 +1,112 @@
+﻿@using MiniShopMVCProject.Models.Entities
+@{
+    ViewData["Title"] = "Products";
+    List<Product> products = ViewBag.Products;
+}
+
+<div class="row">
+    <!-- Start Recent Order -->
+    <div class="col-md-12">
+        <div class="card overflow-hidden mb-0">
+            <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h5 class="card-title text-black mb-0">Список продуктов</h5>
+                    <a href="@Url.Action("Create", "Product")" class="btn btn-outline-success">+ Добавить</a>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-traffic mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th class="text-end">Действия</th> <!-- Новая колонка в конце -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Product product in products)
+                            {
+                                <tr>
+                                    <td>
+                                        <a href="javascript:void(0);" class="text-muted">#@product.Id</a>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">@product.Name</p>
+                                    </td>
+                                    <td class="text-end"> 
+                                        <a asp-controller="Product"
+                                           asp-action="Update"
+                                           asp-route-id="@product.Id"
+                                           class="btn btn-sm bg-primary-subtle me-1"
+                                           title="Edit">
+                                            <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                        </a>
+
+                                        <a onclick="deleteProduct(@product.Id)"
+                                           class="btn btn-sm bg-danger-subtle"
+                                           data-bs-toggle="tooltip"
+                                           data-bs-original-title="Delete">
+                                            <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-footer py-0 border-top">
+                <div class="row align-items-center">
+                    <div class="col-sm">
+                        <div class="text-block text-center text-sm-start">
+                            <span class="fw-medium">1 of 3</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-auto mt-3 mt-sm-0">
+                        <div class="pagination gap-2 justify-content-center py-3 ps-0 pe-3">
+                            <ul class="pagination mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link me-2 rounded-2" href="javascript:void(0);"> Prev </a>
+                                </li>
+                                <li class="page-item active">
+                                    <a class="page-link rounded-2 me-2" href="#" data-i="1" data-page="5">1</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link me-2 rounded-2" href="#" data-i="2" data-page="5">2</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link text-primary rounded-2" href="javascript:void(0);"> next </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Recent Order -->
+</div>
+
+<script>
+    function deleteProduct(id) {
+        if (confirm('Вы уверены, что хотите удалить категорию?')) {
+            fetch(`/Product/Delete/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Ошибка при удалении');
+                }
+            });
+        }
+    }
+</script>

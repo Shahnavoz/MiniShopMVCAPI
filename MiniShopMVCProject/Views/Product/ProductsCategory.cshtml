@@ -1,0 +1,24 @@
+﻿@using MiniShopMVCProject.Models.Entities
+@model List<Product>
+
+<h3>Товары категории: @ViewBag.CategoryName</h3>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Цена</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.Id</td>
+            <td>@product.Name</td>
+            <td>@product.Price</td>
+        </tr>
+    }
+    </tbody>
+</table>

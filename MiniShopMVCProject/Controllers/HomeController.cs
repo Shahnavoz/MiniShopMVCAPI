@@ -24,7 +24,13 @@ public class HomeController : Controller
     }
     public IActionResult ContactUs()
     {
-        return View();
+        var ourContact = new ContactViewModel
+        {
+            PhoneNumber = "+1-800-123-4567",
+            Email = "examle@mail.ru",
+            OurAddress = "123 Main St, Anytown, USA"
+        };
+        return View(ourContact);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
